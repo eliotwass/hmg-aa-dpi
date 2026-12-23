@@ -22,7 +22,9 @@ permissions:
 
 env:
   # the HMG-API the mod is built and tested against (a release tag)
-  HMGAPI_REF: v1.0.1
+  HMGAPI_REF: v1.1.0
+  # the Wireless mod it's tested next to (a release tag)
+  WIRELESS_REF: v2.2.0
 
 jobs:
   hmgapi-mod:
@@ -38,9 +40,15 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: VysseCodes/HMG-API
+          repository: Open-HMG/HMG-API
           ref: ${{ env.HMGAPI_REF }}
           path: HMG-API
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Open-HMG/hmgapi-wireless-cp-aa
+          ref: ${{ env.WIRELESS_REF }}
+          path: hmgapi-wireless-cp-aa
 
       - uses: actions/setup-java@v4
         with:
@@ -77,6 +85,7 @@ jobs:
       - name: Build and test
         env:
           HMGAPI: ${{ github.workspace }}/HMG-API
+          WIRELESS: ${{ github.workspace }}/hmgapi-wireless-cp-aa/wireless-carplay-aa
         run: |
           sh hmgapi-mod/build.sh
           sh hmgapi-mod/test/run.sh
