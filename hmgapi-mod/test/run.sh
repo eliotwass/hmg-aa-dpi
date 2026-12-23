@@ -3,7 +3,7 @@
 #  - DpiTest: the DPI range, real density and the sensor list without speed
 #  - engine-test.sh: the built mod through HMG-API's own engine (needs
 #    sh hmgapi-mod/build.sh first)
-#   HMGAPI=<HMG-API checkout> sh hmgapi-mod/test/run.sh
+#   HMGAPI=<HMG-API checkout> [WIRELESS=<Wireless mod's folder>] sh hmgapi-mod/test/run.sh
 set -e
 cd "$(dirname "$0")/../.."
 REPO=$PWD

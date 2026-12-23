@@ -2,14 +2,15 @@
 
 Android Auto's DPI, its tap/scroll limit while driving and its video window (a smoother
 picture), as a mod for
-[HMG-API](https://github.com/VysseCodes/HMG-API) (the successor of HMG Leafia Plus).
+[HMG-API](https://github.com/Open-HMG/HMG-API) (the successor of HMG Leafia Plus).
 They're set on HMG-API's settings page for the mod; there's no app of its own. Nothing
 on the head unit is changed: HMG-API hooks the Android Auto app (GPM) while it runs,
 instead of the NEMESIS package's patched GPM APK.
 
 > [!WARNING]
 > The video window is measured on a US Ioniq 5 (260507, wireless Android Auto). The DPI
-> and the tap/scroll limit are checked off the car only (`test/run.sh`).
+> [works on a US EV6](https://github.com/eliotwass/hmg-aa-dpi/issues/5) (260507, HMG-API
+> 1.1.0-rc.2). The tap/scroll limit is checked off the car only (`test/run.sh`).
 
 ## In the car
 
@@ -63,7 +64,9 @@ Another mod that sets Android Auto's density through HMG-API itself (`projection
 ## Build and test
 
 Needs a JDK, the Android SDK (build-tools and a platform `android.jar`; `ANDROID_HOME`)
-and an HMG-API checkout (`HMGAPI`, default `../HMG-API`). No car files.
+and an HMG-API checkout, 1.x or 2.0 (`HMGAPI`, default `../HMG-API`). No car files. To
+test next to the Wireless mod too, set `WIRELESS` to its folder: `wireless-carplay-aa` in
+[Open-HMG/hmgapi-wireless-cp-aa](https://github.com/Open-HMG/hmgapi-wireless-cp-aa).
 
 ```bash
 HMGAPI=../HMG-API sh hmgapi-mod/build.sh
